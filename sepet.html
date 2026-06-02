@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura & Ore | Sepetim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="ust-menu">
+            <div class="logo">
+                <h1>Aura & Ore</h1>
+            </div>
+            <nav>
+                <ul class="ust-menu-link">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="urunler.html">Ürünler</a></li>
+                    <li><a href="sepet.html" class="active">Sepetim</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="sepet-kapsayici">
+        <h2>Alışveriş Sepetim</h2>
+
+        <div id="sepet-bos-mesaji" class="sepet-uyari-kutusu">
+            <p>Sepetinizde şu anda ürün bulunmamaktadır.</p>
+            <a href="urunler.html" class="btn-shop">Alışverişe Başla</a>
+        </div>
+
+        <div id="sepet-listesi" class="sepet-listesi"></div>
+
+        <div id="sepet-ozet" class="sepet-ozet-alani">
+            <div class="ozet-satir">
+                <span>Ara Toplam:</span>
+                <span id="ara-toplam">0 TL</span>
+            </div>
+            <div class="ozet-satir">
+                <span>Kargo:</span>
+                <span class="gold-text">Ücretsiz</span>
+            </div>
+            <div class="ozet-satir Toplam-alan">
+                <span>Genel Toplam:</span>
+                <span id="genel-toplam">0 TL</span>
+            </div>
+            <a href="iletisim.html" class="btn-shop btn-odeme">Ödeme Yap</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="alt-bilgi">
+            <p>&copy; 2026 Aura & Ore. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="myscript.js"></script>
+</body>
+</html>

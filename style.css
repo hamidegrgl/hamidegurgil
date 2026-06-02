@@ -1,0 +1,518 @@
+/* RENK PALETİ, DEĞİŞKENLER VE DOĞAL SIFIRLAMA */
+:root {
+    --bg-primary: #FAFAFA;     /* Kırık Beyaz */
+    --bg-card: #FFFFFF;        /* Saf Beyaz */
+    --text-main: #222222;      /* Antrasit Siyah */
+    --text-muted: #666666;     /* Yumuşak Gri */
+    --accent-gold: #D4AF37;    /* Aura Gold */
+    --border-line: #E5E5E5;    /* İnce Bölme Çizgisi */
+    --font-base: 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/*  NAV MENÜSÜ VE GENEL BUTONLAR (Flexbox Yapısı) */
+header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-line);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.ust-menu {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.ust-menu-link {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.ust-menu-link a:hover,
+.ust-menu-link a.active {
+    color: var(--accent-gold);
+}
+
+/* Ortak Buton Stilleri */
+.btn-shop, .btn-form-submit {
+    background-color: var(--text-main);
+    color: var(--bg-card);
+    padding: 12px 28px;
+    font-size: 14px;
+    text-transform: uppercase;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-shop:hover, .btn-form-submit:hover {
+    background-color: var(--accent-gold);
+}
+
+/*  ANA SAYFA HERO VE FOTOĞRAF KOLAJI (Flexbox Düzeni) */
+.icerik-kapsayici {
+    background-color: #F0F0F0;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.icerik-detay h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+.icerik-images-kapsayici {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 35px auto;
+    max-width: 800px;
+}
+
+.icerik-img-ozellik {
+    flex: 1;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--border-line);
+    background-color: var(--bg-card);
+}
+
+.icerik-img-ozellik img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.icerik-img-ozellik img:hover {
+    transform: scale(1.05);
+}
+
+/*  ÜRÜNLER SAYFASI (CSS Grid Yapısı) */
+.urunler-kapsayici {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.urunler-detay {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.urunler-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-line);
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.urunler-card:hover {
+    transform: translateY(-3px);
+}
+
+.urunler-image-box {
+    background-color: #F9F9F9;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.detay-urunler-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background-color: var(--bg-card);
+}
+
+.price {
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.btn-detail {
+    display: inline-block;
+    border: 1px solid var(--text-main);
+    padding: 8px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    background-color: transparent;
+    transition: all 0.3s;
+}
+
+.btn-detail:hover {
+    background-color: var(--text-main);
+    color: var(--bg-card);
+}
+
+/*  ÜRÜN DETAY SAYFASI (CSS :target Mantığı) */
+.detay-main-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+/* Geri dön butonu alanı */
+.geri-don-kutusu {
+    margin-bottom: 25px;
+}
+
+.btn-geri {
+    display: inline-block;
+    border: 1px solid var(--border-line);
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: all 0.3s;
+}
+
+.btn-geri:hover {
+    border-color: var(--text-main);
+    color: var(--text-main);
+}
+
+.uyarı-kutusu {
+    text-align: center;
+    padding: 50px 0;
+}
+
+/* Ürün detay bloklarını başlangıçta gizle */
+.detay-item-block {
+    display: none;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 20px 0;
+    align-items: center;
+}
+
+/* :target seçicisi: URL'deki #id ile eşleşen bloğu göster */
+.detay-item-block:target {
+    display: flex;
+}
+
+/* :has() seçicisi: aktif bir detay varsa "ürün seçilmedi" mesajını gizle */
+.detay-main-container:has(.detay-item-block:target) #urun-secilmedi-mesaji {
+    display: none;
+}
+
+/* Detay sayfası iç düzeni (Flexbox) */
+.detay-sol, .detay-sag {
+    flex: 1;
+    min-width: 300px;
+}
+
+.detay-sol {
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--border-line);
+    background-color: var(--bg-card);
+    overflow: hidden;
+}
+
+.detay-sag h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.item-code {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.price-large {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+}
+
+.desc-box {
+    border-top: 1px solid var(--border-line);
+    border-bottom: 1px solid var(--border-line);
+    padding: 15px 0;
+    margin: 20px 0;
+}
+
+.btn-detay-buy {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/*  SEPET SAYFASI (JavaScript ile Dinamik Yapı) */
+.sepet-kapsayici {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+.sepet-kapsayici h2 {
+    border-bottom: 2px solid var(--border-line);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.sepet-uyari-kutusu {
+    text-align: center;
+    padding: 60px 0;
+}
+
+/* Her ürün satırı: Flexbox ile hizalanmış */
+.sepet-item-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.sepet-detay-kutusu {
+    flex: 2;
+    min-width: 180px;
+}
+
+.sepet-fiyat-kutusu {
+    flex: 1;
+    text-align: right;
+}
+
+.sepet-fiyat {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.sepet-stok {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Kaldır bağlantısı */
+.sepet-sil-link {
+    font-size: 12px;
+    color: #c0392b;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.sepet-sil-link:hover {
+    text-decoration: underline;
+}
+
+/* Sepet özet alanı */
+.sepet-ozet-alani {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-line);
+}
+
+.ozet-satir {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.Toplam-alan {
+    border-top: 1px dashed var(--border-line);
+    padding-top: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.gold-text {
+    color: var(--accent-gold);
+}
+
+/* Ödeme yap butonu */
+.btn-odeme {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    width: 100%;
+}
+
+/*  İLETİŞİM FORMU VE QUIZ KUTUSU */
+.iletisim-kapsayici {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.iletisim-detay, .quiz-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-line);
+    padding: 30px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.form-item {
+    margin-bottom: 20px;
+}
+
+.form-item label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.form-item input,
+.form-item textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-line);
+    font-family: var(--font-base);
+}
+
+.quiz-kapsayici {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.btn-quiz {
+    background-color: var(--text-main);
+    color: var(--bg-card);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.btn-quiz:hover {
+    background-color: var(--accent-gold);
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-line);
+    padding: 25px;
+    text-align: center;
+    margin-top: 80px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* MOBİL UYUMLULUK (Responsive) */
+@media (max-width: 768px) {
+    /* Navbar dikey düzene geçer */
+    .urunler-kapsayici {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* Hero görseller dikey dizilir */
+    .icerik-images-kapsayici {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .icerik-img-item {
+        width: 80%;
+        max-width: 250px;
+    }
+
+    /* Ürün detay dikey düzene geçer */
+    .detay-item-block:target {
+        flex-direction: column;
+    }
+
+    /* Sepet satırları dikey dizilir */
+    .sepet-item-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sepet-fiyat-kutusu {
+        text-align: left;
+    }
+}
+/* QUIZ DÜZELTME SINIFLARI */
+
+/* Quiz soru başlığı stili */
+.quiz-question {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* Seçenek butonlarının yerleşimi */
+.quiz-opt-btn {
+    margin: 5px 0;
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+
+/* Test bitti başlığı stili */
+.quiz-result-title {
+    margin-top: 20px;
+    color: var(--accent-gold);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Sonuç bilgilendirme mesajı ara boşluğu */
+.quiz-result-msg {
+    margin-top: 10px;
+}
+
+/* İndirim kodu kupon görsel stili */
+.quiz-promo-badge {
+    background: #222222;
+    color: #ffffff;
+    padding: 5px 12px;
+    display: inline-block;
+    margin-top: 5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura & Ore | İletişim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="ust-menu">
+            <div class="logo">
+                <h1>Aura & Ore</h1>
+            </div>
+            <nav>
+                <ul class="ust-menu-link">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="urunler.html">Ürünler</a></li>
+                    <li><a href="sepet.html">Sepetim</a></li>
+                    <li><a href="iletisim.html" class="active">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="iletisim-kapsayici">
+            <h2>Bizimle İletişime Geçin</h2>
+            <p>Özel siparişleriniz veya sorularınız için aşağıdaki formu doldurabilirsiniz.</p>
+
+            <form class="iletisim-detay" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla gönderildi!');">
+                <div class="form-item">
+                    <label for="username">Adınız Soyadınız:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-item">
+                    <label for="usermail">E-posta Adresiniz:</label>
+                    <input type="email" id="usermail" required>
+                </div>
+                <div class="form-item">
+                    <label for="usermessage">Mesajınız:</label>
+                    <textarea id="usermessage" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-form-submit">Mesajı Gönder</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="alt-bilgi">
+            <p>&copy; 2026 Aura & Ore. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="myscript.js"></script>
+</body>
+</html>

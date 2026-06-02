@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura & Ore | Ürün Detay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="ust-menu">
+            <div class="logo">
+                <h1>Aura & Ore</h1>
+            </div>
+            <nav>
+                <ul class="ust-menu-link">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="urunler.html">Ürünler</a></li>
+                    <li><a href="sepet.html">Sepetim</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="detay-main-container">
+
+        <div class="geri-don-kutusu">
+            <a href="urunler.html" class="btn-geri">&larr; Ürünlere Geri Dön</a>
+        </div>
+
+        <!-- Hiçbir ürün seçilmeden sayfa açılırsa bu mesaj görünür -->
+        <div id="urun-secilmedi-mesaji" class="uyarı-kutusu">
+            <p>Lütfen detaylarını görmek istediğiniz ürünü Ürünler sayfasından seçiniz.</p>
+            <a href="urunler.html" class="btn-shop">Ürünlere Geri Dön</a>
+        </div>
+
+        <div id="detay-kolye1" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="img/kolye1.jpg" alt="Kırmızı Kalpli Küre Kolye" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Kırmızı Kalpli Küre Kolye</h2>
+                <p class="item-code">Stok Kodu: #AO-SHM05</p>
+                <p class="price-large">750 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Minimalist gümüş zincir ucuna konumlandırılmış, cam işçiliği kırmızı kalpli küre figürüyle romantik ve modern bir duruş.</p>
+                </div>
+                <!-- data-id ve data-ad: JS sepete ekleme için kullanılır -->
+                <button class="btn-shop btn-detay-buy" data-id="kolye1" data-ad="Kırmızı Kalpli Küre Kolye" data-fiyat="750" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-kolye2" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="kolye2.jpg" alt="Barok İnci Madalyon Kolye" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Barok İnci Madalyon Kolye</h2>
+                <p class="item-code">Stok Kodu: #AO-KLK01</p>
+                <p class="price-large">1.250 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Doğal barok incilerin eşsiz formu ile antik Roma esintili altın kaplama madalyonların mükemmel uyumu. Üst üste kombinlenmiş ikili zincir yapısı.</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="kolye2" data-ad="Barok İnci Madalyon Kolye" data-fiyat="1250" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-kolye3" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="kolye3.jpg" alt="Yunus ve Deniz Şans Kolyesi" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Yunus ve Deniz Şans Kolyesi</h2>
+                <p class="item-code">Stok Kodu: #AO-MED22</p>
+                <p class="price-large">950 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Yaz enerjisini teninizde hissettirecek altın kaplama ince zincir üzerine konumlandırılmış şans getiren yunus, arı, deniz yıldızı figürleri.</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="kolye3" data-ad="Yunus ve Deniz Şans Kolyesi" data-fiyat="950" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-set1" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="set1.jpg" alt="Papatya Detaylı İnci Seti" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Papatya Detaylı İnci Seti</h2>
+                <p class="item-code">Stok Kodu: #AO-SEA07</p>
+                <p class="price-large">1.650 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Bahar esintisini taşıyan mineli papatya figürlü kolye ucu ve incili ikili zincir kombinasyonundan oluşan çok zarif bir set.</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="set1" data-ad="Papatya Detaylı İnci Seti" data-fiyat="1650" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-set2" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="set2.jpg" alt="Zarif Altın Zincir Seti" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Zarif Altın Zincir Seti</h2>
+                <p class="item-code">Stok Kodu: #AO-PAP09</p>
+                <p class="price-large">1.850 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Sadeliğin gücünü temsil eden, pürüzsüz hatlara sahip minimal altın zincir ve şık tek taş detaylı modern yüzük birlikteliği.</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="set2" data-ad="Zarif Altın Zincir Seti" data-fiyat="1850" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-toka1" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="toka1.jpg" alt="Gelin Çiçeği Toka Seti" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Gelin Çiçeği Toka Seti</h2>
+                <p class="item-code">Stok Kodu: #AO-GLD11</p>
+                <p class="price-large">1.200 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>İnci bezemeli el işçiliği saç tokası, zarif küpeler ve özel kutusunda sunulan lüks nişan/düğün aksesuar seçkisi.</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="toka1" data-ad="Gelin Çiçeği Toka Seti" data-fiyat="1200" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-bileklik1" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="bileklik1.jpg" alt="Zarif İnci Şahmeran Seti" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Zarif İnci Şahmeran Seti</h2>
+                <p class="item-code">Stok Kodu: #AO-RNG925</p>
+                <p class="price-large">650 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Özel tasarım kutusunda sunulan, el işçiliğiyle parmağa kadar uzanan ince altın kaplama şahmeran zinciri ve ona eşlik eden kalpli, yoğun tatlı su incili lüks bileklik seçkisi.</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="bileklik1" data-ad="Zarif İnci Şahmeran Seti" data-fiyat="650" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-set4" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="set4.jpg" alt="Vintage Gümüş Yüzük Seti" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Vintage Gümüş Yüzük Seti</h2>
+                <p class="item-code">Stok Kodu: #AO-PRL02</p>
+                <p class="price-large">950 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Eskitme tarzı verilmiş, doğa figürleri barındıran geniş yüzük koleksiyonu. (30 adet)</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="set4" data-ad="Vintage Gümüş Yüzük Seti" data-fiyat="950" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+        <div id="detay-set5" class="detay-item-block">
+            <div class="detay-sol">
+                <img src="set5.jpg" alt="Klasik Doğal İnci Set" class="detay-urunler-img">
+            </div>
+            <div class="detay-sag">
+                <h2>Klasik Doğal İnci Set</h2>
+                <p class="item-code">Stok Kodu: #AO-BRD88</p>
+                <p class="price-large">1.450 TL</p>
+                <div class="desc-box">
+                    <h4>Ürün Açıklaması</h4>
+                    <p>Sıra sıra dizilmiş kusursuz parlaklıktaki doğal tatlı su incileri ve gümüş klips detayı ile zamansız bir klasik.</p>
+                </div>
+                <button class="btn-shop btn-detay-buy" data-id="set5" data-ad="Klasik Doğal İnci Set" data-fiyat="1450" onclick="sepeteEkle(this)">Sepete Ekle</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="alt-bilgi">
+            <p>&copy; 2026 Aura & Ore. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="myscript.js"></script>
+</body>
+</html>
